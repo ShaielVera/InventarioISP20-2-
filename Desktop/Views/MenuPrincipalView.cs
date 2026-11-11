@@ -68,13 +68,33 @@ namespace Desktop
         private void SubMenuListadoClientes_Click(object sender, EventArgs e)
         {
             ClientesViewReport clientesViewReport = new();
-            clientesViewReport.ShowDialog();
+            clientesViewReport.MdiParent = this;
+            clientesViewReport.WindowState = FormWindowState.Maximized;
+            clientesViewReport.Show();
         }
 
         private void SubMenuListadoLocalidades_Click(object sender, EventArgs e)
         {
             LocalidadesViewReport localidadesViewReport = new();
             localidadesViewReport.ShowDialog();
+        }
+
+        private void btnToolImprimir_Click(object sender, EventArgs e)
+        {
+            SubMenuListadoClientes_Click(sender, e);
+        }
+
+        private void btnToolClientes_Click(object sender, EventArgs e)
+        {
+            SubMenuListadoClientes_Click(sender, e);
+        }
+
+        private void SubMenuClientesPorLocalidad_Click(object sender, EventArgs e)
+        {
+            ClientesAgrupadoPorLocalidadViewReport clientesAgrupadoPorLocalidadViewReport = new();
+            clientesAgrupadoPorLocalidadViewReport.MdiParent = this;
+            clientesAgrupadoPorLocalidadViewReport.WindowState = FormWindowState.Maximized;
+            clientesAgrupadoPorLocalidadViewReport.Show();
         }
     }
 }

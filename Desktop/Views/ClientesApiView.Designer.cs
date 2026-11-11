@@ -53,6 +53,7 @@
             txtNombre = new TextBox();
             btnCancelar = new FontAwesome.Sharp.IconButton();
             btnGuardar = new FontAwesome.Sharp.IconButton();
+            btnImprimir = new FontAwesome.Sharp.IconButton();
             tabControl1.SuspendLayout();
             tabPageLista.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)dataGridClientes).BeginInit();
@@ -79,11 +80,12 @@
             tabControl1.Margin = new Padding(2);
             tabControl1.Name = "tabControl1";
             tabControl1.SelectedIndex = 0;
-            tabControl1.Size = new Size(659, 266);
+            tabControl1.Size = new Size(659, 333);
             tabControl1.TabIndex = 1;
             // 
             // tabPageLista
             // 
+            tabPageLista.Controls.Add(btnImprimir);
             tabPageLista.Controls.Add(btnRestaurar);
             tabPageLista.Controls.Add(checkEliminado);
             tabPageLista.Controls.Add(btnEliminar);
@@ -97,7 +99,7 @@
             tabPageLista.Margin = new Padding(2);
             tabPageLista.Name = "tabPageLista";
             tabPageLista.Padding = new Padding(2);
-            tabPageLista.Size = new Size(651, 238);
+            tabPageLista.Size = new Size(651, 305);
             tabPageLista.TabIndex = 0;
             tabPageLista.Text = "Lista";
             tabPageLista.UseVisualStyleBackColor = true;
@@ -107,7 +109,7 @@
             btnRestaurar.IconChar = FontAwesome.Sharp.IconChar.None;
             btnRestaurar.IconColor = Color.Black;
             btnRestaurar.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            btnRestaurar.Location = new Point(556, 212);
+            btnRestaurar.Location = new Point(556, 259);
             btnRestaurar.Margin = new Padding(2);
             btnRestaurar.Name = "btnRestaurar";
             btnRestaurar.Size = new Size(95, 22);
@@ -119,7 +121,7 @@
             // checkEliminado
             // 
             checkEliminado.AutoSize = true;
-            checkEliminado.Location = new Point(552, 184);
+            checkEliminado.Location = new Point(552, 231);
             checkEliminado.Name = "checkEliminado";
             checkEliminado.Size = new Size(103, 19);
             checkEliminado.TabIndex = 7;
@@ -132,7 +134,7 @@
             btnEliminar.IconChar = FontAwesome.Sharp.IconChar.None;
             btnEliminar.IconColor = Color.Black;
             btnEliminar.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            btnEliminar.Location = new Point(556, 137);
+            btnEliminar.Location = new Point(556, 184);
             btnEliminar.Margin = new Padding(2);
             btnEliminar.Name = "btnEliminar";
             btnEliminar.Size = new Size(95, 22);
@@ -146,7 +148,7 @@
             btnModificar.IconChar = FontAwesome.Sharp.IconChar.None;
             btnModificar.IconColor = Color.Black;
             btnModificar.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            btnModificar.Location = new Point(554, 98);
+            btnModificar.Location = new Point(554, 145);
             btnModificar.Margin = new Padding(2);
             btnModificar.Name = "btnModificar";
             btnModificar.Size = new Size(95, 22);
@@ -160,7 +162,7 @@
             btnNuevo.IconChar = FontAwesome.Sharp.IconChar.None;
             btnNuevo.IconColor = Color.Black;
             btnNuevo.IconFont = FontAwesome.Sharp.IconFont.Auto;
-            btnNuevo.Location = new Point(554, 63);
+            btnNuevo.Location = new Point(554, 110);
             btnNuevo.Margin = new Padding(2);
             btnNuevo.Name = "btnNuevo";
             btnNuevo.Size = new Size(95, 22);
@@ -212,7 +214,7 @@
             dataGridClientes.Name = "dataGridClientes";
             dataGridClientes.ReadOnly = true;
             dataGridClientes.RowHeadersWidth = 62;
-            dataGridClientes.Size = new Size(539, 193);
+            dataGridClientes.Size = new Size(539, 254);
             dataGridClientes.TabIndex = 0;
             // 
             // tabPageAgregarEditar
@@ -356,11 +358,25 @@
             btnGuardar.UseVisualStyleBackColor = true;
             btnGuardar.Click += btnGuardar_Click;
             // 
+            // btnImprimir
+            // 
+            btnImprimir.IconChar = FontAwesome.Sharp.IconChar.None;
+            btnImprimir.IconColor = Color.Black;
+            btnImprimir.IconFont = FontAwesome.Sharp.IconFont.Auto;
+            btnImprimir.Location = new Point(552, 40);
+            btnImprimir.Margin = new Padding(2);
+            btnImprimir.Name = "btnImprimir";
+            btnImprimir.Size = new Size(95, 22);
+            btnImprimir.TabIndex = 9;
+            btnImprimir.Text = "Imprimir";
+            btnImprimir.UseVisualStyleBackColor = true;
+            btnImprimir.Click += btnImprimir_Click;
+            // 
             // ClientesApiView
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(674, 314);
+            ClientSize = new Size(674, 381);
             Controls.Add(tabControl1);
             Controls.Add(label1);
             Margin = new Padding(2);
@@ -404,5 +420,6 @@
         private FontAwesome.Sharp.IconButton btnRestaurar;
         private Label label7;
         private ComboBox comboLocalidades;
+        private FontAwesome.Sharp.IconButton btnImprimir;
     }
 }

@@ -1,5 +1,6 @@
 ﻿using Desktop.Services;
 using Microsoft.Reporting.WinForms;
+using Services.Models;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -16,8 +17,9 @@ namespace Desktop.ViewReports
     {
         ReportViewer _report;
         ClientesApiService _clientesService = new ClientesApiService();
+        List<Cliente>? listadoClientes;
 
-        public ClientesViewReport()
+        public ClientesViewReport() //Sin recepción de parámetros, para mostrar todos los clientes
         {
             InitializeComponent();
             _report = new ReportViewer();
@@ -25,11 +27,20 @@ namespace Desktop.ViewReports
             this.Controls.Add(_report);
         }
 
+        public ClientesViewReport(List<Cliente>? clientes) //Con recepción de parámetros, para mostrar un listado filtrado de clientes
+        {
+            InitializeComponent();
+            _report = new ReportViewer();
+            _report.Dock = DockStyle.Fill;
+            this.Controls.Add(_report);
+            listadoClientes = clientes;
+        }
+
         private async void ClientesViewReport_Load(object sender, EventArgs e)
         {
             _report.LocalReport.ReportEmbeddedResource = "Desktop.Reports.Clientes.rdlc";
 
-            var clientes = await _clientesService.GetAllAsync();
+            var clientes = listadoClientes ?? await _clientesService.GetAllAsync();
 
             var listaClientes = clientes?.Select(c => new
             {

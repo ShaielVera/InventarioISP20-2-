@@ -1,4 +1,5 @@
 ﻿using Desktop.Services;
+using Desktop.ViewReports;
 using Services.Models;
 using System;
 using System.Collections.Generic;
@@ -164,11 +165,11 @@ namespace Desktop.Views
                     return;
                 }
             }
-            else 
-                {
-                    MessageBox.Show($"Cliente {clienteAEliminar.Firstname} {clienteAEliminar.Lastname} eliminado correctamente");
-                    await LoadClientes();
-                }
+            else
+            {
+                MessageBox.Show($"Cliente {clienteAEliminar.Firstname} {clienteAEliminar.Lastname} eliminado correctamente");
+                await LoadClientes();
+            }
         }
 
         private async void CheckEliminado_CheckedChanged(object sender, EventArgs e)
@@ -226,6 +227,14 @@ namespace Desktop.Views
             {
                 MessageBox.Show("Seleccione un cliente para restaurar");
             }
+        }
+
+        private void btnImprimir_Click(object sender, EventArgs e)
+        {
+            //abrir el formulario de reportes
+            var frmReporteClientes = new ClientesViewReport(dataGridClientes.DataSource as List<Cliente>);
+            frmReporteClientes.MdiParent = this.MdiParent;
+            frmReporteClientes.Show();
         }
     }
 }
